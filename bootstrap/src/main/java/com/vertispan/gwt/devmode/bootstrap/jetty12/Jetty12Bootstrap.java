@@ -6,6 +6,7 @@ import org.eclipse.jetty.ee11.plus.webapp.PlusConfiguration;
 import org.eclipse.jetty.ee11.webapp.Configurations;
 import org.eclipse.jetty.ee11.webapp.FragmentConfiguration;
 import org.eclipse.jetty.ee11.webapp.JettyWebXmlConfiguration;
+import org.eclipse.jetty.ee11.webapp.JspConfiguration;
 import org.eclipse.jetty.ee11.webapp.MetaInfConfiguration;
 import org.eclipse.jetty.ee11.webapp.WebAppConfiguration;
 import org.eclipse.jetty.ee11.webapp.WebAppContext;
@@ -33,7 +34,8 @@ public class Jetty12Bootstrap {
                 new EnvConfiguration(),
                 new PlusConfiguration(),
                 new AnnotationConfiguration(),
-                new JettyWebXmlConfiguration()
+                new JettyWebXmlConfiguration(),
+                new JspConfiguration()
         ));
 
         server.setHandler(context);
