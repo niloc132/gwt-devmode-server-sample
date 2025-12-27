@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.vertispan.gwt.devmode</groupId>
+        <artifactId>gwt-devmode-jetty12.1-ee11</artifactId>
+        <version>1.0-SNAPSHOT</version>
+    </parent>
+
+    <artifactId>launcher</artifactId>
+
+
+    <dependencies>
+        <!-- Reference gwt-dev, but we don't need it at runtime, we'll be called by GWT itself -->
+        <dependency>
+            <groupId>org.gwtproject</groupId>
+            <artifactId>gwt-dev</artifactId>
+            <version>2.12.2</version>
+            <scope>provided</scope>
+            <exclusions>
+                <exclusion>
+                    <groupId>*</groupId>
+                    <artifactId>*</artifactId>
+                </exclusion>
+            </exclusions>
+        </dependency>
+
+        <dependency>
+            <groupId>${project.groupId}</groupId>
+            <artifactId>bootstrap</artifactId>
+            <version>${project.version}</version>
+        </dependency>
+
+    </dependencies>
+
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <version>3.9.0</version>
+                <executions>
+                    <execution>
+                        <id>copy-deps</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>copy-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputDirectory>${project.build.directory}/classes/Jetty12.1_ee11</outputDirectory>
+                            <includeScope>runtime</includeScope>
+                            <stripVersion>true</stripVersion>
+                        </configuration>
+                    </execution>
+                    <execution>
+                        <id>collect</id>
+                        <phase>generate-sources</phase>
+                        <goals>
+                            <goal>render-dependencies</goal>
+                        </goals>
+                        <configuration>
+                            <outputFile>${project.build.directory}/classes/Jetty12.1_ee11/list.txt</outputFile>
+                            <!-- Template based on example at https://github.com/apache/maven-dependency-plugin/blob/maven-dependency-plugin-3.9.0/src/site/apt/examples/render-dependencies.apt.vm -->
+                            <template><![CDATA[
+#foreach($dep in $sorter.sort($artifacts, ["artifactId:asc"]))
+#set($type = $dep.type)
+#if(!$type || $type.trim().isEmpty())
+  #set($type = "jar")
+#end
+#set($classifierSuffix = "")
+#if($dep.classifier && !$dep.classifier.trim().isEmpty())
+  #set($classifierSuffix = "-$dep.classifier")
+#end
+$dep.artifactId.$type
+#end]]></template>
+                            <outputEncoding>UTF-8</outputEncoding>
+                            <includeScope>runtime</includeScope>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
